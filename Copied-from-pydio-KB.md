@@ -1,4 +1,11 @@
-Installing on FreeBSD (nginx and PHP-FPM)
+Before you do anything else, let me save you some trouble.
+
+portsnap fetch extract
+portsnap fetch update
+cd /usr/ports/www/pydio/ && make install clean
+
+
+**Installing on FreeBSD (nginx and PHP-FPM)
 
 Created on 2015/11/05, contributed, freebsd, nginx, pydio5
 CATEGORY: 
