@@ -1,4 +1,120 @@
-sPassword";
+Installing on FreeBSD (nginx and PHP-FPM)
+
+Created on 2015/11/05, contributed, freebsd, nginx, pydio5
+CATEGORY: 
+SYSTEM
+author Contributed
+
+Important for v6 & PydioSync Please make sure to go through the other Nginx-dedicated How-To (on debian), as the v6 requires new rewrite rules to be active for the Rest API. Check https://pyd.io/nginx/ !
+
+Introduction:
+
+
+This tutorial will guide you through the installation of Pydio on FreeBSD. The tutorial is based on an installation in a FreeNAS jail, but it should work in other scenarios. I give credit to Ensconc3 from the FreeNAS forums for providing the initial foundation that this tutorial was built on.
+Prerequisites:
+
+Before you begin, this tutorial assumes the following :
+
+You’ve created a standard FreeBSD Jail if you plan to use one.
+You are at a shell prompt on the system or jail you plan to install Pydio on.
+Installing the FreeBSD Ports Tree:
+
+First, you need to download the source code for the ports needed with this command:
+
+portsnap fetch extract
+Upgrading pkg:
+
+Next, you need to upgrade pkg, which is used to install ports and FreeBSD packages with the following command:
+
+cd /usr/ports/ports-mgmt/pkg && make reinstall clean
+Installing nginx, PHP, and MySQL:
+
+Installing nginx:
+
+Now you need to run the following command to get your jail or system ready to install nginx:
+
+cd /usr/ports/www/nginx && make config-recursive
+When a configuration dialog pops up, accept the defaults.
+
+In the same directory, run this command to begin the installation of nginx:
+
+make install clean
+A dialog box will popup asking what modules to add when compiling nginx, check the following in addition to the defaults:
+
+HTTP_DAV, HTTP_GZIP_STATIC, HTTP_PERL, HTTP_SSL, HTTP_DAV_EXT
+On future dialog boxes, accept the defaults.
+
+Installing PHP:
+
+Next, run the following to install PHP5:
+
+cd /usr/ports/lang/php5 && make install clean
+A dialog box will popup, asking what options to add when compiling PHP. In addition to the defaults, select:
+
+FPM
+On future dialog boxes, accept the defaults.
+
+Next, run the following to install PHP5-Extensions (Modules):
+
+cd /usr/ports/lang/php5-extensions && make install
+A dialog box will popup asking what modules to add when compiling PHP-Extension. In addition to the defaults, select:
+
+CURL, GD, IMAP, MBSTRING, MCRYPT, MySQL, MySQLi, OPENSSL, PDO_MySQL, ZIP, ZLIB
+On future dialog boxes, accept the defaults.
+
+Installing MySQL:
+
+Now, run the following command to install MySQL:
+
+cd /usr/ports/databases/mysql55-server/ && make install clean
+Configuring Auto-start:
+
+Next, you need to make nginx, PHP-FPM, and MySQL start on boot. To do this, edit the rc.conf file with the following command:
+
+ee /etc/rc.conf
+Then add the following lines at the end of the file:
+
+nginx_enable="YES"
+php_fpm_enable="YES"
+mysql_enable="YES"
+Configuring MySQL:
+
+To configure MySQL, create the following configuration file with:
+
+ee /usr/local/etc/my.cnf
+Then add the following:
+
+# The MySQL server configuration
+[mysqld]
+socket          = /tmp/mysql.sock
+
+# Don't listen on a TCP/IP port at all.
+skip-networking
+skip-name-resolve
+
+#Expire binary logs after one day:
+expire_logs_days = 1
+This configuration will disable networking, which you won’t need since Pydio and MySQL will be in the same jail/system. You’ll have to modify this if you plan to have them on separate systems or jails.
+
+Now you can start MySQL with the following command:
+
+service mysql-server start
+Next, to further secure MySQL, run the following:
+
+mysql_secure_installation
+This command will start up a wizard and ask a series of questions, it is fairly self-explanatory.
+
+Creating the MySQL Database:
+
+Next, startup a MySQL command prompt with this command:
+
+mysql -u root -p
+After entering the MySQL root password, you can create a database for Pydio with this command:
+
+CREATE DATABASE pydiodb;
+Then create the database user with the following:
+
+CREATE USER "pydio"@"localhost" IDENTIFIED BY "ChangeThisPassword";
 Next assign the pydio database user the required rights to pydiodb:
 
 GRANT ALL PRIVILEGES ON pydiodb.* TO "pydio"@"localhost";
@@ -425,4 +541,4 @@ cd /usr/ports/security/openssl && make install clean
 Since you’ve most likely already installed many applications that use OpenSSL, you’ll have to reinstall them so that they use the ports version with this command:
 
 portupgrade -Rrf security/openssl
-Note: If you don’t have portupgrade already installed, you can follow the steps a few sections above
+Note: If you don’t have portupgrade already installed, you can follow the steps a few sections above.
