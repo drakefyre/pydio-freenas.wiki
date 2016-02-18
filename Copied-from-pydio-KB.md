@@ -1,14 +1,11 @@
 **Before you do anything else, let me save you some trouble.**
 
-`portsnap fetch extract`
-
-`portsnap fetch update`
-
-`cd /usr/ports/ports-mgmt/pkg && make reinstall clean`
-
-`pkg2ng`
-
-`cd /usr/ports/www/pydio/ && make install clean`
+    portsnap fetch extract
+    portsnap fetch update
+    cd /usr/ports/ports-mgmt/pkg && make reinstall clean
+    pkg2ng
+    cd /usr/ports/sysutils/tmux/ && make install clean
+    cd /usr/ports/www/pydio/ && make install clean
 
 
 **Installing on FreeBSD (nginx and PHP-FPM)**
