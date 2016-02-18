@@ -4,7 +4,8 @@
 
 `portsnap fetch update`
 
-`pkg2ng`
+`cd /usr/ports/ports-mgmt/pkg && make reinstall clean
+`pkg2ng``
 
 `cd /usr/ports/www/pydio/ && make install clean`
 
