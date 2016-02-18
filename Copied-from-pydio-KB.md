@@ -42,57 +42,60 @@ Next, you need to upgrade pkg, which is used to install ports and FreeBSD packag
 
 cd /usr/ports/ports-mgmt/pkg && make reinstall clean
 
-# Installing nginx, PHP, and MySQL:
-
 ## Installing nginx:
 
 Now you need to run the following command to get your jail or system ready to install nginx:
 
 `cd /usr/ports/www/nginx && make config-recursive`
+
 When a configuration dialog pops up, accept the defaults.
 
 In the same directory, run this command to begin the installation of nginx:
 
 `make install clean`
+
 A dialog box will popup asking what modules to add when compiling nginx, check the following in addition to the defaults:
 
 **HTTP_DAV, HTTP_GZIP_STATIC, HTTP_PERL, HTTP_SSL, HTTP_DAV_EXT**
+
 On future dialog boxes, accept the defaults.
 
-Installing PHP:
+## Installing PHP:
 
 Next, run the following to install PHP5:
 
-cd /usr/ports/lang/php5 && make install clean
+`cd /usr/ports/lang/php5 && make install clean`
+
 A dialog box will popup, asking what options to add when compiling PHP. In addition to the defaults, select:
 
-FPM
+`FPM`
+
 On future dialog boxes, accept the defaults.
 
 Next, run the following to install PHP5-Extensions (Modules):
 
-cd /usr/ports/lang/php5-extensions && make install
+`cd /usr/ports/lang/php5-extensions && make install`
+
 A dialog box will popup asking what modules to add when compiling PHP-Extension. In addition to the defaults, select:
 
 CURL, GD, IMAP, MBSTRING, MCRYPT, MySQL, MySQLi, OPENSSL, PDO_MySQL, ZIP, ZLIB
 On future dialog boxes, accept the defaults.
 
-Installing MySQL:
+## Installing MySQL:
 
 Now, run the following command to install MySQL:
 
-cd /usr/ports/databases/mysql55-server/ && make install clean
+`cd /usr/ports/databases/mysql55-server/ && make install clean`
+
 Configuring Auto-start:
 
-Next, you need to make nginx, PHP-FPM, and MySQL start on boot. To do this, edit the rc.conf file with the following command:
+Next, you need to make nginx, PHP-FPM, and MySQL start on boot. To do this, edit the rc.conf file with the following commands:
 
-ee /etc/rc.conf
-Then add the following lines at the end of the file:
+`sysrc nginx_enable="YES"`
+`sysrc php_fpm_enable="YES"`
+`sysrc mysql_enable="YES"`
 
-nginx_enable="YES"
-php_fpm_enable="YES"
-mysql_enable="YES"
-Configuring MySQL:
+## Configuring MySQL:
 
 To configure MySQL, create the following configuration file with:
 
