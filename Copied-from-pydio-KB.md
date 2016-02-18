@@ -26,7 +26,7 @@ Introduction:
 This tutorial will guide you through the installation of Pydio on FreeBSD. The tutorial is based on an installation in a FreeNAS jail, but it should work in other scenarios. I give credit to Ensconc3 from the FreeNAS forums for providing the initial foundation that this tutorial was built on.
 Prerequisites:
 
-Before you begin, this tutorial assumes the following :
+# Before you begin, this tutorial assumes the following :
 
 You’ve created a standard FreeBSD Jail if you plan to use one.
 You are at a shell prompt on the system or jail you plan to install Pydio on.
@@ -34,27 +34,29 @@ Installing the FreeBSD Ports Tree:
 
 First, you need to download the source code for the ports needed with this command:
 
-portsnap fetch extract
+`portsnap fetch extract`
+
 Upgrading pkg:
 
 Next, you need to upgrade pkg, which is used to install ports and FreeBSD packages with the following command:
 
 cd /usr/ports/ports-mgmt/pkg && make reinstall clean
-Installing nginx, PHP, and MySQL:
 
-Installing nginx:
+# Installing nginx, PHP, and MySQL:
+
+## Installing nginx:
 
 Now you need to run the following command to get your jail or system ready to install nginx:
 
-cd /usr/ports/www/nginx && make config-recursive
+`cd /usr/ports/www/nginx && make config-recursive`
 When a configuration dialog pops up, accept the defaults.
 
 In the same directory, run this command to begin the installation of nginx:
 
-make install clean
+`make install clean`
 A dialog box will popup asking what modules to add when compiling nginx, check the following in addition to the defaults:
 
-HTTP_DAV, HTTP_GZIP_STATIC, HTTP_PERL, HTTP_SSL, HTTP_DAV_EXT
+**HTTP_DAV, HTTP_GZIP_STATIC, HTTP_PERL, HTTP_SSL, HTTP_DAV_EXT**
 On future dialog boxes, accept the defaults.
 
 Installing PHP:
