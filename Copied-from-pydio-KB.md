@@ -26,7 +26,7 @@ Introduction:
 This tutorial will guide you through the installation of Pydio on FreeBSD. The tutorial is based on an installation in a FreeNAS jail, but it should work in other scenarios. I give credit to Ensconc3 from the FreeNAS forums for providing the initial foundation that this tutorial was built on.
 Prerequisites:
 
-# Before you begin, this tutorial assumes the following :
+##Before you begin, this tutorial assumes the following :
 
 You’ve created a standard FreeBSD Jail if you plan to use one.
 You are at a shell prompt on the system or jail you plan to install Pydio on.
@@ -92,26 +92,29 @@ Configuring Auto-start:
 Next, you need to make nginx, PHP-FPM, and MySQL start on boot. To do this, edit the rc.conf file with the following commands:
 
 `sysrc nginx_enable="YES"`
+
 `sysrc php_fpm_enable="YES"`
+
 `sysrc mysql_enable="YES"`
 
 ## Configuring MySQL:
 
 To configure MySQL, create the following configuration file with:
 
-ee /usr/local/etc/my.cnf
+vi /usr/local/etc/my.cnf
 Then add the following:
 
-# The MySQL server configuration
-[mysqld]
-socket          = /tmp/mysql.sock
+    # The MySQL server configuration
+    [mysqld]
+    socket          = /tmp/mysql.sock
+    
+    # Don't listen on a TCP/IP port at all.
+    skip-networking
+    skip-name-resolve
+    
+    #Expire binary logs after one day:
+    expire_logs_days = 1
 
-# Don't listen on a TCP/IP port at all.
-skip-networking
-skip-name-resolve
-
-#Expire binary logs after one day:
-expire_logs_days = 1
 This configuration will disable networking, which you won’t need since Pydio and MySQL will be in the same jail/system. You’ll have to modify this if you plan to have them on separate systems or jails.
 
 Now you can start MySQL with the following command:
