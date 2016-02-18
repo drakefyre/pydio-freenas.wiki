@@ -78,7 +78,8 @@ Next, run the following to install PHP5-Extensions (Modules):
 
 A dialog box will popup asking what modules to add when compiling PHP-Extension. In addition to the defaults, select:
 
-CURL, GD, IMAP, MBSTRING, MCRYPT, MySQL, MySQLi, OPENSSL, PDO_MySQL, ZIP, ZLIB
+`CURL, GD, IMAP, MBSTRING, MCRYPT, MySQL, MySQLi, OPENSSL, PDO_MySQL, ZIP, ZLIB`
+
 On future dialog boxes, accept the defaults.
 
 ## Installing MySQL:
@@ -91,11 +92,9 @@ Configuring Auto-start:
 
 Next, you need to make nginx, PHP-FPM, and MySQL start on boot. To do this, edit the rc.conf file with the following commands:
 
-`sysrc nginx_enable="YES"`
-
-`sysrc php_fpm_enable="YES"`
-
-`sysrc mysql_enable="YES"`
+    sysrc nginx_enable="YES"
+    sysrc php_fpm_enable="YES"
+    sysrc mysql_enable="YES"
 
 ## Configuring MySQL:
 
@@ -119,33 +118,40 @@ This configuration will disable networking, which you won’t need since Pydio a
 
 Now you can start MySQL with the following command:
 
-service mysql-server start
+`service mysql-server start`
 Next, to further secure MySQL, run the following:
 
-mysql_secure_installation
+`mysql_secure_installation`
+
 This command will start up a wizard and ask a series of questions, it is fairly self-explanatory.
 
-Creating the MySQL Database:
+## Creating the MySQL Database:
 
 Next, startup a MySQL command prompt with this command:
 
-mysql -u root -p
+`mysql -u root -p`
+
 After entering the MySQL root password, you can create a database for Pydio with this command:
 
-CREATE DATABASE pydiodb;
+`CREATE DATABASE pydiodb;`
+
 Then create the database user with the following:
 
-CREATE USER "pydio"@"localhost" IDENTIFIED BY "ChangeThisPassword";
+`CREATE USER "pydio"@"localhost" IDENTIFIED BY "ChangeThisPassword";`
+
 Next assign the pydio database user the required rights to pydiodb:
 
-GRANT ALL PRIVILEGES ON pydiodb.* TO "pydio"@"localhost";
+`GRANT ALL PRIVILEGES ON pydiodb.* TO "pydio"@"localhost";`
+
 Now run the following command to make the changes take effect immediately:
 
-FLUSH PRIVILEGES;
+`FLUSH PRIVILEGES;`
+
 Now you may quit MySQL with the following:
 
-quit
-Setting Up Your SSL Certificates:
+`quit`
+
+##Setting Up Your SSL Certificates:
 
 I recommend you use a purchased and trusted certificate from a Third-Party CA. Once you do so, you may follow their instructions and place your private key and your certificate in (using the mv or cp command):
 
